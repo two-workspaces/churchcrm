@@ -3,5 +3,6 @@
   "short_name": "ChurchCRM",
   "description": "Church management: members, families, groups, events, attendance, giving",
   "category": "Other",
-  "image": "https://raw.githubusercontent.com/ChurchCRM/CRM/7.9.0/src/Images/churchcrm-symbol-ink-blue.svg"
+  "image": "https://raw.githubusercontent.com/ChurchCRM/CRM/7.9.0/src/Images/churchcrm-symbol-ink-blue.svg",
+  "id": "6d897a2b-7b3c-463b-b72c-7dd4e89dbf65"
 }
