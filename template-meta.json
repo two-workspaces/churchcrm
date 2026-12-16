@@ -1,0 +1,7 @@
+{
+  "name": "ChurchCRM",
+  "short_name": "ChurchCRM",
+  "description": "Church management: members, families, groups, events, attendance, giving",
+  "category": "Other",
+  "image": "https://raw.githubusercontent.com/ChurchCRM/CRM/7.9.0/src/Images/churchcrm-symbol-ink-blue.svg"
+}

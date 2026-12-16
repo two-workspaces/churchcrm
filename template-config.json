@@ -1,0 +1,134 @@
+{
+  "buckets": {},
+  "services": {
+    "2421405a-a1a1-4398-9e3c-4b959fcda7a3": {
+      "icon": "https://raw.githubusercontent.com/ChurchCRM/CRM/7.9.0/src/Images/churchcrm-symbol-ink-blue.svg",
+      "name": "ChurchCRM",
+      "build": {
+        "dockerfilePath": "Dockerfile"
+      },
+      "source": {
+        "repo": "https://github.com/two-workspaces/churchcrm",
+        "rootDirectory": null
+      },
+      "deploy": {
+        "startCommand": null,
+        "healthcheckPath": "/healthz",
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10,
+        "requiredMountPath": "/var/lib/churchcrm"
+      },
+      "volumeMounts": {
+        "9a77da3b-f327-4b16-9396-4f95c4bd94d8": {
+          "mountPath": "/var/lib/churchcrm"
+        }
+      },
+      "networking": {
+        "serviceDomains": {
+          "<hasDomain>:8080": {
+            "port": 8080
+          }
+        },
+        "tcpProxies": {}
+      },
+      "variables": {
+        "PORT": {
+          "defaultValue": "8080",
+          "description": "Port Apache listens on; leave it at 8080.",
+          "isOptional": false
+        },
+        "CHURCHCRM_URL": {
+          "defaultValue": "https://${{RAILWAY_PUBLIC_DOMAIN}}/",
+          "description": "Public HTTPS address with a trailing slash. Change it when you add a custom domain.",
+          "isOptional": false
+        },
+        "CHURCHCRM_ADMIN_PASSWORD": {
+          "defaultValue": "${{secret(24, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Password of the Admin account, set when the database is installed. Change it in ChurchCRM afterwards.",
+          "isOptional": false
+        },
+        "CHURCHCRM_DB_HOST": {
+          "defaultValue": "${{MariaDB.RAILWAY_PRIVATE_DOMAIN}}",
+          "description": "MariaDB host on the private network; leave as is.",
+          "isOptional": false
+        },
+        "CHURCHCRM_DB_PORT": {
+          "defaultValue": "3306",
+          "description": "MariaDB port; leave as is.",
+          "isOptional": false
+        },
+        "CHURCHCRM_DB_NAME": {
+          "defaultValue": "${{MariaDB.MARIADB_DATABASE}}",
+          "description": "Database name, wired to the bundled MariaDB; leave as is.",
+          "isOptional": false
+        },
+        "CHURCHCRM_DB_USER": {
+          "defaultValue": "${{MariaDB.MARIADB_USER}}",
+          "description": "Database user, wired to the bundled MariaDB; leave as is.",
+          "isOptional": false
+        },
+        "CHURCHCRM_DB_PASSWORD": {
+          "defaultValue": "${{MariaDB.MARIADB_PASSWORD}}",
+          "description": "Database password, wired to the bundled MariaDB; leave as is.",
+          "isOptional": false
+        },
+        "RAILWAY_HEALTHCHECK_TIMEOUT_SEC": {
+          "defaultValue": "600",
+          "description": "The first boot installs the database before the site opens; this gives it time.",
+          "isOptional": false
+        }
+      }
+    },
+    "3c93319c-5b61-45df-92fb-3b8fa9ac3926": {
+      "icon": "https://raw.githubusercontent.com/docker-library/docs/master/mariadb/logo.png",
+      "name": "MariaDB",
+      "build": {},
+      "source": {
+        "image": "mariadb:11.4.14"
+      },
+      "deploy": {
+        "startCommand": "docker-entrypoint.sh mariadbd --datadir=/var/lib/mysql/data --innodb-buffer-pool-size=64M --max-connections=100 --key-buffer-size=8M --performance-schema=OFF",
+        "healthcheckPath": null,
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10,
+        "requiredMountPath": "/var/lib/mysql"
+      },
+      "volumeMounts": {
+        "8e830a51-d275-4242-943e-543efe2e7024": {
+          "mountPath": "/var/lib/mysql"
+        }
+      },
+      "networking": {
+        "serviceDomains": {},
+        "tcpProxies": {}
+      },
+      "variables": {
+        "MARIADB_DATABASE": {
+          "defaultValue": "churchcrm",
+          "description": "Database name.",
+          "isOptional": false
+        },
+        "MARIADB_USER": {
+          "defaultValue": "churchcrm",
+          "description": "Database user for ChurchCRM.",
+          "isOptional": false
+        },
+        "MARIADB_PASSWORD": {
+          "defaultValue": "${{secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Generated database password.",
+          "isOptional": false
+        },
+        "MARIADB_ROOT_PASSWORD": {
+          "defaultValue": "${{secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Generated database administrator password.",
+          "isOptional": false
+        },
+        "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+          "defaultValue": "60",
+          "description": "Time for MariaDB to shut down cleanly on redeploy.",
+          "isOptional": false
+        }
+      }
+    }
+  }
+}
