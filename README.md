@@ -8,7 +8,7 @@
 
 - **No setup wizard, no default password.** ChurchCRM's configuration is written from the service variables on every start, so the `/setup` wizard is never offered (and its path is closed). The database is installed from the command line before Apache opens, and the `Admin` account gets the generated `CHURCHCRM_ADMIN_PASSWORD` instead of the `changeme` published in ChurchCRM's documentation. If that default ever still works, the site stays closed.
 - **Two services.** ChurchCRM on Apache with PHP 8.5, and MariaDB 11.4 on the private network with no public port. Person and family photos, the church logo and letterhead, the giving-statement signature and community plugins are kept on the ChurchCRM volume at `/var/lib/churchcrm`; everything else lives in MariaDB on its own volume.
-- **Closed by default.** Self-registration, the member portal sign-in and the public calendar feed are off (ChurchCRM's defaults). Pages and the API need a signed-in user; the few public endpoints (self-registration, the calendar feed) stay refused until you switch them on. Photos are served only through the signed-in API, never straight from the volume.
+- **Closed by default.** Self-registration, the member portal sign-in and the public calendar feed are off (ChurchCRM's defaults), and every other page and API call needs a signed-in user. Photos are served only through the signed-in API, never straight from the volume.
 - **A clear page instead of a crash loop.** If the volume is missing, a variable is unusable or the database refuses the credentials, the service shows a page that says what to fix and touches nothing.
 
 ## Common Use Cases
